@@ -2,6 +2,12 @@
 import '../styles/tokens.css';
 import { STR, HTML_LANG, LOCALES, localePrefix, type Locale } from '../data/strings';
 import { SHOW_GOOGLE_PLAY } from '../data/config';
+// Above-the-fold fonts — imported as assets so the hashed URLs resolve at build
+// time. Preloading them shortens the critical request chain (they'd otherwise be
+// discovered only after the inlined CSS is parsed).
+import outfitWoff2 from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
+import dmSans400Woff2 from '@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2?url';
+import dmSans500Woff2 from '@fontsource/dm-sans/files/dm-sans-latin-500-normal.woff2?url';
 
 interface Props {
   lang: Locale;
@@ -63,6 +69,11 @@ const jsonLd = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#F7F4EF" />
+
+    {/* Preload above-the-fold fonts so they fetch in parallel with HTML parsing */}
+    <link rel="preload" as="font" type="font/woff2" href={outfitWoff2} crossorigin="anonymous" />
+    <link rel="preload" as="font" type="font/woff2" href={dmSans400Woff2} crossorigin="anonymous" />
+    <link rel="preload" as="font" type="font/woff2" href={dmSans500Woff2} crossorigin="anonymous" />
 
     {/* LCP hint: the hero screenshot */}
     <link rel="preload" as="image" href="/screenshots/home.webp" fetchpriority="high" />
