@@ -2,6 +2,12 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "habits-pioneer-landing-page",
   "compatibility_date": "2026-07-01",
+  // Build the static site before deploying so ./dist exists. Wrangler runs this
+  // automatically ahead of `wrangler deploy` (and `wrangler dev`), which fixes
+  // Cloudflare Workers Builds where the deploy command is just `wrangler deploy`.
+  "build": {
+    "command": "npm run build"
+  },
   "assets": {
     "directory": "./dist"
   }
