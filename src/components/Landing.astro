@@ -1,6 +1,6 @@
 ---
 import { STR, localePrefix, LOCALES, type Locale } from '../data/strings';
-import { SHOW_GOOGLE_PLAY } from '../data/config';
+import { SHOW_GOOGLE_PLAY, SHOW_PRICING } from '../data/config';
 import StoneLogo from './StoneLogo.astro';
 import StoreButtons from './StoreButtons.astro';
 import Footer from './Footer.astro';
@@ -27,7 +27,7 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
       <a href="#coach">{t.navCoach}</a>
       <a href="#habits">{t.navHabits}</a>
       <a href="#sleep">{t.navSleep}</a>
-      <a href="#pricing">{t.navPricing}</a>
+      {SHOW_PRICING && <a href="#pricing">{t.navPricing}</a>}
       <a href="#privacy">{t.navPrivacy}</a>
     </nav>
     <div class="header-right">
@@ -387,6 +387,7 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
     </section>
 
     <!-- ===================== PRICING ===================== -->
+    {SHOW_PRICING && (
     <section id="pricing" class="pricing-section" aria-labelledby="pricing-h">
       <div class="section-head center">
         <p class="eyebrow">{t.pricingKicker}</p>
@@ -429,6 +430,7 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
       </div>
       <p class="plan-note">{t.planNote}</p>
     </section>
+    )}
 
     <!-- ===================== FINAL CTA ===================== -->
     <section id="download" class="final-cta">
