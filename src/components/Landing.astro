@@ -1,9 +1,11 @@
 ---
 import { STR, localePrefix, LOCALES, type Locale } from '../data/strings';
-import { SHOW_GOOGLE_PLAY, SHOW_PRICING } from '../data/config';
+import { SHOW_GOOGLE_PLAY } from '../data/config';
 import StoneLogo from './StoneLogo.astro';
 import StoreButtons from './StoreButtons.astro';
 import Footer from './Footer.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import ThemedShot from './ThemedShot.astro';
 
 interface Props {
   lang: Locale;
@@ -14,6 +16,9 @@ const langLabel: Record<Locale, string> = { es: 'ES', en: 'EN', pt: 'PT' };
 const home = (l: Locale) => `${localePrefix[l]}/` || '/';
 const steps = [t.step1, t.step2, t.step3, t.step4, t.step5, t.step6];
 const challengeDays = [14, 21, 30, 45, 66, 90];
+const bulletColors = ['var(--violet)', 'var(--amber)', 'var(--coral)', 'var(--green)'];
+const sharedBullets = [t.shared1, t.shared2, t.shared3, t.shared4];
+const tasksBullets = [t.tasks1, t.tasks2, t.tasks3, t.tasks4];
 ---
 
 <!-- ===================== HEADER ===================== -->
@@ -26,8 +31,9 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
     <nav class="main-nav" aria-label={t.navHabits}>
       <a href="#coach">{t.navCoach}</a>
       <a href="#habits">{t.navHabits}</a>
+      <a href="#shared">{t.navShared}</a>
+      <a href="#tasks">{t.navTasks}</a>
       <a href="#sleep">{t.navSleep}</a>
-      {SHOW_PRICING && <a href="#pricing">{t.navPricing}</a>}
       <a href="#privacy">{t.navPrivacy}</a>
     </nav>
     <div class="header-right">
@@ -45,6 +51,7 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
           ))
         }
       </nav>
+      <ThemeToggle lang={lang} />
       <a class="cta-btn" href="#download">{t.navCta}</a>
     </div>
   </div>
@@ -55,7 +62,6 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
     <!-- ===================== HERO ===================== -->
     <section id="top" class="hero">
       <div class="hero-copy">
-        <p class="hero-kicker">{t.heroKicker}</p>
         <h1 class="hero-title">{t.heroTitle}</h1>
         <p class="hero-sub">{t.heroSub}</p>
         <StoreButtons lang={lang} variant="hero" />
@@ -63,31 +69,30 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
       </div>
       <div class="hero-visual">
         <div class="hero-glow" aria-hidden="true"></div>
-        <div class="phone phone-hero">
-          <div class="phone-screen">
-            <img
-              src="/screenshots/home.webp"
-              width="1290"
-              height="2796"
-              alt={t.ogImageAlt}
-              fetchpriority="high"
-              decoding="async"
-            />
+        <div class="phone-float">
+          <div class="phone phone-hero">
+            <div class="phone-screen">
+              <ThemedShot name="home" alt={t.ogImageAlt} eager />
+            </div>
+          </div>
+          <div class="hero-toast" aria-hidden="true">
+            <span class="hero-toast-check">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7" /></svg>
+            </span>
+            <span class="hero-toast-text">{t.heroToast}</span>
           </div>
         </div>
       </div>
+      <a href="#steps" class="scroll-cue" aria-label={t.stepsKicker}>
+        <span class="scroll-cue-label">{t.stepsKicker}</span>
+        <span class="scroll-cue-chev" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg>
+        </span>
+      </a>
     </section>
 
-    <!-- ===================== TRUST STRIP ===================== -->
-    <div class="trust-strip">
-      <div class="trust-cell"><div class="trust-t">{t.trust1}</div><div class="trust-b">{t.trust1b}</div></div>
-      <div class="trust-cell"><div class="trust-t">{t.trust2}</div><div class="trust-b">{t.trust2b}</div></div>
-      <div class="trust-cell"><div class="trust-t">{t.trust3}</div><div class="trust-b">{t.trust3b}</div></div>
-      <div class="trust-cell"><div class="trust-t">{t.trust4}</div><div class="trust-b">{t.trust4b}</div></div>
-    </div>
-
     <!-- ===================== SIX STEPS ===================== -->
-    <section class="steps-section" aria-labelledby="steps-h">
+    <section id="steps" class="steps-section" aria-labelledby="steps-h">
       <div class="section-head center">
         <p class="eyebrow">{t.stepsKicker}</p>
         <h2 id="steps-h" class="h2">{t.stepsTitle}</h2>
@@ -127,7 +132,7 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
           <circle data-step cx="250" cy="590" r="15" fill="#E5A03C" style="transform-origin:250px 590px"></circle>
           <circle data-step cx="780" cy="590" r="15" fill="#7C5CFC" style="transform-origin:780px 590px"></circle>
           <g data-marker class="step-marker">
-            <circle r="22" fill="#F7F4EF"></circle>
+            <circle r="22" fill="var(--bg)"></circle>
             <ellipse cy="-5" rx="9" ry="5" fill="#DE7358"></ellipse>
             <ellipse cy="3" rx="13" ry="6.5" fill="#E5A03C"></ellipse>
             <ellipse cy="11" rx="7" ry="4" fill="#CDC3B4"></ellipse>
@@ -186,11 +191,11 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
 
       <div class="freq-grid">
         <div class="card freq-card">
-          <div class="chip" style="background:#FBEAE4"><span style="background:var(--coral)"></span></div>
+          <div class="chip" style="background:var(--chip-coral)"><span style="background:var(--coral)"></span></div>
           <h3>{t.freq1}</h3><p>{t.freq1b}</p>
         </div>
         <div class="card freq-card">
-          <div class="chip" style="background:#FBF0DD"><span style="background:var(--amber)"></span></div>
+          <div class="chip" style="background:var(--chip-amber)"><span style="background:var(--amber)"></span></div>
           <h3>{t.freq2}</h3><p>{t.freq2b}</p>
         </div>
         <div class="card freq-card">
@@ -228,19 +233,19 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
         <h3 class="h3-22">{t.phasesTitle}</h3>
         <div class="phases-grid">
           <div class="phase warm">
-            <div class="phase-label" style="color:#8A6A38">{t.phase1}</div>
+            <div class="phase-label" style="color:var(--phase-warm-ink)">{t.phase1}</div>
             <div class="phase-v">{t.phase1v}</div>
             <div class="phase-bar warm"><span style="width:100%"></span></div>
             <div class="phase-s">{t.phase1s}</div>
           </div>
           <div class="phase warm">
-            <div class="phase-label" style="color:#8A6A38">{t.phase2}</div>
+            <div class="phase-label" style="color:var(--phase-warm-ink)">{t.phase2}</div>
             <div class="phase-v">{t.phase2v}</div>
             <div class="phase-bar warm"><span style="width:50%"></span></div>
             <div class="phase-s">{t.phase2s}</div>
           </div>
           <div class="phase green">
-            <div class="phase-label" style="color:#4E7359">{t.phase3}</div>
+            <div class="phase-label" style="color:var(--phase-green-ink)">{t.phase3}</div>
             <div class="phase-v">{t.phase3v}</div>
             <div class="phase-bar green"><span style="width:8%"></span></div>
             <div class="phase-s">{t.phase3s}</div>
@@ -264,6 +269,41 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
         </div>
       </div>
     </section>
+
+    <!-- ===================== SHARED HABITS ===================== -->
+    <section id="shared" class="shared-section" aria-labelledby="shared-h">
+      <div class="shared-copy">
+        <p class="eyebrow">{t.sharedKicker}</p>
+        <h2 id="shared-h" class="h2 h2-sub">{t.sharedTitle}</h2>
+        <p class="lead">{t.sharedBody}</p>
+        <ul class="bullets">
+          {sharedBullets.map((b, i) => <li><span class="dot" style={`background:${bulletColors[i]}`}></span><span>{b}</span></li>)}
+        </ul>
+      </div>
+      <div class="shared-phones">
+        <div class="phone phone-shared">
+          <div class="phone-screen"><ThemedShot name="shared-history" alt={t.sharedHistoryAlt} /></div>
+        </div>
+        <div class="phone phone-shared phone-shared-2">
+          <div class="phone-screen"><ThemedShot name="shared-detail" alt={t.sharedDetailAlt} /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TASKS ===================== -->
+    <section id="tasks" class="tasks-section" aria-labelledby="tasks-h">
+      <div class="phone phone-tasks">
+        <div class="phone-screen"><ThemedShot name="tasks" alt={t.tasksAlt} /></div>
+      </div>
+      <div>
+        <p class="eyebrow">{t.tasksKicker}</p>
+        <h2 id="tasks-h" class="h2 h2-sub">{t.tasksTitle}</h2>
+        <p class="lead">{t.tasksBody}</p>
+        <ul class="bullets">
+          {tasksBullets.map((b, i) => <li><span class="dot" style={`background:${bulletColors[i]}`}></span><span>{b}</span></li>)}
+        </ul>
+      </div>
+    </section>
   </div>
 
   <!-- ===================== SLEEP (full-bleed dark) ===================== -->
@@ -282,7 +322,7 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
         </div>
         <div class="phone phone-sleep">
           <div class="phone-screen">
-            <img src="/screenshots/sleep.webp" width="1290" height="2796" alt="Habits Pioneer sleep module" loading="lazy" decoding="async" />
+            <ThemedShot name="sleep" alt="Habits Pioneer sleep module" />
           </div>
         </div>
       </div>
@@ -341,7 +381,7 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
         <div class="xp-card">
           <div class="xp-v">{t.xpValue}</div>
           <div class="xp-b">{t.xpBody}</div>
-          <div class="xp-bar"><span style="width:68%"></span></div>
+          <div class="xp-bar"><span style="width:20%"></span></div>
         </div>
       </div>
     </section>
@@ -355,14 +395,14 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
       <div class="gallery-grid">
         {
           [
-            { src: '/screenshots/home.webp', cap: t.gal1 },
-            { src: '/screenshots/stats.webp', cap: t.gal2 },
-            { src: '/screenshots/sleep.webp', cap: t.gal3 },
+            { name: 'shared-history', cap: t.gal1 },
+            { name: 'streaks', cap: t.gal2 },
+            { name: 'home', cap: t.gal3 },
           ].map((g) => (
             <figure class="gallery-item">
               <div class="phone phone-gallery">
                 <div class="phone-screen">
-                  <img src={g.src} width="1290" height="2796" alt={`Habits Pioneer — ${g.cap}`} loading="lazy" decoding="async" />
+                  <ThemedShot name={g.name} alt={`Habits Pioneer — ${g.cap}`} />
                 </div>
               </div>
               <figcaption>{g.cap}</figcaption>
@@ -385,52 +425,6 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
         <div class="card priv-card"><h3>{t.priv3}</h3><p>{t.priv3b}</p></div>
       </div>
     </section>
-
-    <!-- ===================== PRICING ===================== -->
-    {SHOW_PRICING && (
-    <section id="pricing" class="pricing-section" aria-labelledby="pricing-h">
-      <div class="section-head center">
-        <p class="eyebrow">{t.pricingKicker}</p>
-        <h2 id="pricing-h" class="h2 h2-sub">{t.pricingTitle}</h2>
-        <p class="section-sub">{t.pricingSub}</p>
-      </div>
-      <div class="pricing-grid">
-        <div class="card plan-card">
-          <div class="plan-head">
-            <h3 class="plan-name">{t.planFreeName}</h3>
-            <div class="plan-price">{t.planFreePrice}</div>
-            <p class="plan-tag">{t.planFreeTag}</p>
-          </div>
-          <ul class="plan-bullets">
-            <li>{t.planFree1}</li>
-            <li>{t.planFree2}</li>
-            <li>{t.planFree3}</li>
-            <li>{t.planFree4}</li>
-          </ul>
-        </div>
-
-        <div class="card plan-card plan-pro">
-          <span class="plan-badge">{t.planProBadge}</span>
-          <div class="plan-head">
-            <h3 class="plan-name">{t.planProName}</h3>
-            <div class="plan-price">
-              {t.planProPrice}<span class="plan-per">{t.planProPer}</span>
-            </div>
-            <div class="plan-price-alt">
-              {t.planProMonthly} · <strong>{t.planProTrial}</strong>
-            </div>
-            <p class="plan-tag">{t.planProTag}</p>
-          </div>
-          <ul class="plan-bullets plan-bullets-pro">
-            <li>{t.planPro1}</li>
-            <li>{t.planPro2}</li>
-            <li>{t.planPro3}</li>
-          </ul>
-        </div>
-      </div>
-      <p class="plan-note">{t.planNote}</p>
-    </section>
-    )}
 
     <!-- ===================== FINAL CTA ===================== -->
     <section id="download" class="final-cta">
@@ -456,7 +450,7 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(247, 244, 239, 0.82);
+    background: var(--header-bg);
     backdrop-filter: blur(12px);
   }
   .header-inner {
@@ -500,7 +494,7 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
     gap: 2px;
     padding: 3px;
     border-radius: 999px;
-    background: #ede7de;
+    background: var(--pill-track);
   }
   .lang-pill {
     padding: 6px 11px;
@@ -508,7 +502,7 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
     font-size: 12.5px;
     font-weight: 500;
     letter-spacing: 0.02em;
-    color: #6a6157; /* AA on the #EDE7DE pill track */
+    color: var(--pill-text);
     transition:
       background 0.18s,
       color 0.18s;
@@ -560,7 +554,7 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
     margin: 0;
   }
   .eyebrow.violet {
-    color: var(--violet-deep); /* AA-safe violet for small eyebrow text */
+    color: var(--violet-ink); /* AA-safe violet for small eyebrow text */
   }
   .lead {
     font-size: 17.5px;
@@ -613,7 +607,8 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
   .phone {
     position: relative;
     aspect-ratio: 1179 / 2556;
-    background: var(--ink);
+    background: var(--bezel);
+    box-shadow: 0 0 0 1px var(--border-2);
     border-radius: 42px;
     padding: 9px;
   }
@@ -634,22 +629,12 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
   /* ---------- hero ---------- */
   .hero {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+    /* Two fixed columns: the full-width scroll cue below would otherwise make
+       auto-fit keep a third (empty) track and squeeze the copy. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 48px;
     align-items: center;
     padding: 64px 0 90px;
-  }
-  .hero-kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 7px 14px;
-    border-radius: 999px;
-    background: var(--surface-violet);
-    color: var(--violet-deep);
-    font-size: 13px;
-    font-weight: 500;
-    margin: 0 0 26px;
   }
   .hero-title {
     font-size: var(--h1);
@@ -682,7 +667,7 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
     width: 78%;
     aspect-ratio: 1;
     border-radius: 50%;
-    background: radial-gradient(circle, #e9e1ff 0%, rgba(247, 244, 239, 0) 68%);
+    background: var(--glow);
     animation: breathe 9s ease-in-out infinite;
   }
   .phone-hero {
@@ -690,31 +675,111 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
     width: 300px;
     box-shadow: 0 30px 70px -30px rgba(23, 19, 16, 0.45);
   }
-
-  /* ---------- trust strip ---------- */
-  .trust-strip {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
-    gap: 1px;
-    background: var(--border-2);
-    border: 1px solid var(--border-2);
-    border-radius: 20px;
-    overflow: hidden;
-    margin-bottom: var(--section-gap);
+  /* gentle life on the hero phone */
+  .phone-float {
+    position: relative;
+    animation: heroFloat 7s ease-in-out infinite;
   }
-  .trust-cell {
-    background: var(--bg);
-    padding: 22px 24px;
+  @keyframes heroFloat {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
   }
-  .trust-t {
+  .hero-toast {
+    position: absolute;
+    top: 20%;
+    left: -34px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 15px 10px 11px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: 0 14px 30px -14px rgba(23, 19, 16, 0.4);
+    white-space: nowrap;
+    transform-origin: left center;
+    animation: heroToastIn 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) 1.1s both,
+      heroToastBob 5.5s ease-in-out 1.7s infinite;
+  }
+  .hero-toast-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--surface-violet, #ece7ff);
+    color: var(--violet-ink);
+    flex: none;
+  }
+  .hero-toast-text {
     font-family: var(--font-head);
-    font-size: 16px;
-    font-weight: 500;
-    margin-bottom: 4px;
-  }
-  .trust-b {
     font-size: 13.5px;
-    color: var(--muted-2);
+    font-weight: 500;
+    color: var(--ink);
+  }
+  @keyframes heroToastIn {
+    from {
+      opacity: 0;
+      transform: translateX(-10px) scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+  }
+  @keyframes heroToastBob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+  /* scroll cue → leads into "how it works" */
+  .scroll-cue {
+    grid-column: 1 / -1;
+    justify-self: center;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 8px 4px 0;
+    text-decoration: none;
+    color: var(--muted);
+    transition: color 0.2s ease;
+  }
+  .scroll-cue:hover {
+    color: var(--ink);
+  }
+  .scroll-cue-label {
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .scroll-cue-chev {
+    display: inline-flex;
+    animation: scrollCueBounce 2.4s ease-in-out infinite;
+  }
+  @keyframes scrollCueBounce {
+    0%,
+    20%,
+    100% {
+      transform: translateY(0);
+      opacity: 0.55;
+    }
+    50% {
+      transform: translateY(5px);
+      opacity: 1;
+    }
   }
 
   /* ---------- steps ---------- */
@@ -789,7 +854,7 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
     align-items: center;
     padding: 56px;
     border-radius: 32px;
-    background: #fff;
+    background: var(--surface);
     border: 1px solid var(--border);
     margin-bottom: var(--section-gap);
   }
@@ -886,7 +951,7 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
     gap: 18px;
     padding: 20px;
     border-radius: 18px;
-    background: #fff;
+    background: var(--surface);
     border: 1px solid var(--border-warm);
     max-width: 420px;
   }
@@ -960,7 +1025,7 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
     background: var(--border-warm);
   }
   .phase-bar.green {
-    background: #dce7de;
+    background: var(--phase-green-bar);
   }
   .phase-bar span {
     display: block;
@@ -992,7 +1057,7 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
   .challenge-body {
     font-size: 16.5px;
     line-height: 1.6;
-    color: #4a4258;
+    color: var(--challenge-ink);
     margin: 0 0 22px;
     text-wrap: pretty;
   }
@@ -1004,7 +1069,7 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
   .day-chip {
     padding: 8px 14px;
     border-radius: 999px;
-    background: #fff;
+    background: var(--surface);
     font-size: 14px;
     font-weight: 500;
     white-space: nowrap;
@@ -1017,7 +1082,7 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
   .challenge-card {
     padding: 28px;
     border-radius: 20px;
-    background: #fff;
+    background: var(--surface);
   }
   .challenge-badge {
     display: flex;
@@ -1027,7 +1092,7 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
     font-family: var(--font-head);
     font-size: 14px;
     font-weight: 500;
-    color: #b45510; /* AA-safe orange text */
+    color: var(--orange-ink);
   }
   .cb-dot {
     width: 9px;
@@ -1059,6 +1124,7 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
     padding: 64px 56px;
     border-radius: 32px;
     background: var(--night);
+    border: 1px solid var(--night-line);
     color: var(--on-night);
     margin-bottom: var(--section-gap);
   }
@@ -1176,7 +1242,7 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
   .xp-card {
     padding: 26px;
     border-radius: 24px;
-    background: var(--ink);
+    background: var(--xp-bg);
     color: var(--on-night);
   }
   .xp-v {
@@ -1282,117 +1348,12 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
     margin: 0;
   }
 
-  /* ---------- pricing ---------- */
-  .pricing-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-    gap: 20px;
-    max-width: 820px;
-    margin: 0 auto;
-    align-items: stretch;
-  }
-  .plan-card {
-    padding: 32px 30px;
-    display: flex;
-    flex-direction: column;
-  }
-  .plan-pro {
-    position: relative;
-    border-color: var(--violet);
-    background: var(--surface-violet);
-    box-shadow: 0 18px 50px -24px rgba(124, 92, 252, 0.55);
-  }
-  .plan-badge {
-    position: absolute;
-    top: -13px;
-    right: 24px;
-    background: var(--violet);
-    color: #fff;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    padding: 5px 12px;
-    border-radius: 999px;
-  }
-  .plan-head {
-    border-bottom: 1px solid var(--border-2);
-    padding-bottom: 18px;
-    margin-bottom: 18px;
-  }
-  .plan-pro .plan-head {
-    border-color: var(--violet-line);
-  }
-  .plan-name {
-    font-size: 20px;
-    font-weight: 700;
-    margin: 0 0 8px;
-    color: var(--ink);
-  }
-  .plan-price {
-    font-size: 38px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    line-height: 1;
-  }
-  .plan-per {
-    font-size: 16px;
-    font-weight: 500;
-    color: var(--muted);
-  }
-  .plan-price-alt {
-    font-size: 13.5px;
-    color: var(--violet-deep);
-    margin-top: 8px;
-    font-weight: 500;
-  }
-  .plan-tag {
-    font-size: 14.5px;
-    color: var(--muted);
-    margin: 12px 0 0;
-    line-height: 1.5;
-  }
-  .plan-bullets {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 13px;
-  }
-  .plan-bullets li {
-    position: relative;
-    padding-left: 28px;
-    font-size: 15px;
-    line-height: 1.5;
-    color: var(--ink-2);
-  }
-  .plan-bullets li::before {
-    content: '';
-    position: absolute;
-    left: 3px;
-    top: 3px;
-    width: 6px;
-    height: 11px;
-    border: solid var(--green);
-    border-width: 0 2.5px 2.5px 0;
-    transform: rotate(45deg);
-  }
-  .plan-note {
-    text-align: center;
-    font-size: 13px;
-    color: var(--muted-2);
-    margin: 24px auto 0;
-    max-width: 580px;
-    line-height: 1.5;
-  }
-
   /* ---------- final CTA ---------- */
   .final-cta {
     text-align: center;
     padding: 80px 40px 88px;
     border-radius: 32px;
-    background: #fff;
+    background: var(--surface);
     border: 1px solid var(--border);
     margin-bottom: 64px;
   }
@@ -1422,11 +1383,57 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
     color: var(--muted-2);
   }
 
+  /* ---------- shared habits ---------- */
+  .shared-section,
+  .tasks-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
+    gap: 56px;
+    align-items: center;
+    margin-bottom: var(--section-gap);
+  }
+  .shared-phones {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .phone-shared {
+    width: 230px;
+    flex: 0 1 230px;
+    border-radius: 38px;
+    padding: 8px;
+    box-shadow: 0 24px 60px -28px rgba(23, 19, 16, 0.4);
+  }
+  .phone-shared .phone-screen {
+    border-radius: 31px;
+  }
+  .phone-shared-2 {
+    margin-top: 56px;
+  }
+  .phone-tasks {
+    width: 270px;
+    justify-self: center;
+    border-radius: 38px;
+    padding: 8px;
+    box-shadow: 0 24px 60px -28px rgba(23, 19, 16, 0.4);
+  }
+  .phone-tasks .phone-screen {
+    border-radius: 31px;
+  }
+
   /* ---------- responsive ---------- */
-  @media (max-width: 760px) {
+  @media (max-width: 1100px) {
+    .main-nav {
+      gap: 18px;
+    }
+  }
+  @media (max-width: 940px) {
     .main-nav {
       display: none;
     }
+  }
+  @media (max-width: 760px) {
     .header-inner {
       gap: 12px;
     }
@@ -1439,6 +1446,17 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
   @media (max-width: 560px) {
     .cta-btn {
       display: none;
+    }
+  }
+  @media (max-width: 420px) {
+    .header-right {
+      gap: 4px;
+    }
+    .lang-pill {
+      padding: 6px 9px;
+    }
+    .wordmark {
+      font-size: 15px;
     }
   }
   @media (max-width: 700px) {
@@ -1468,7 +1486,7 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
       font-family: var(--font-head);
       font-size: 15px;
       font-weight: 600;
-      color: #b45510; /* AA-safe orange on cream */
+      color: var(--orange-ink);
       flex: none;
       min-width: 26px;
     }
@@ -1477,6 +1495,11 @@ const challengeDays = [14, 21, 30, 45, 66, 90];
       font-size: 18px;
       font-weight: 500;
       line-height: 1.35;
+    }
+  }
+  @media (max-width: 760px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
   @media (max-width: 640px) {
