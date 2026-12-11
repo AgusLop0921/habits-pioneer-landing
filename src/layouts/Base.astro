@@ -75,8 +75,25 @@ const jsonLd = {
     <link rel="preload" as="font" type="font/woff2" href={dmSans400Woff2} crossorigin="anonymous" />
     <link rel="preload" as="font" type="font/woff2" href={dmSans500Woff2} crossorigin="anonymous" />
 
-    {/* LCP hint: the hero screenshot */}
-    <link rel="preload" as="image" href="/screenshots/home.webp" fetchpriority="high" />
+    {/* LCP hint: the hero screenshot (the capture matching the system theme) */}
+    <link rel="preload" as="image" href="/screenshots/home-light.webp" media="(prefers-color-scheme: light)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/screenshots/home-dark.webp" media="(prefers-color-scheme: dark)" fetchpriority="high" />
+
+    {/* Pre-paint: mark that JS runs (the theme toggle needs it) and apply the
+        stored or system theme before first paint, so there is no flash. */}
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      (function () {
+        var stored;
+        try { stored = localStorage.getItem('theme'); } catch (e) {}
+        var dark = stored === 'dark' || (stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (dark) {
+          document.documentElement.classList.add('dark');
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', '#171310');
+        }
+      })();
+    </script>
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>

@@ -2,6 +2,7 @@
 import '../styles/tokens.css';
 import StoneLogo from '../components/StoneLogo.astro';
 import Footer from '../components/Footer.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 
 interface Props {
   title: string;
@@ -29,6 +30,19 @@ const canonical = site + Astro.url.pathname.replace(/\/$/, '');
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#F7F4EF" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      (function () {
+        var stored;
+        try { stored = localStorage.getItem('theme'); } catch (e) {}
+        var dark = stored === 'dark' || (stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (dark) {
+          document.documentElement.classList.add('dark');
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', '#171310');
+        }
+      })();
+    </script>
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to content</a>
@@ -39,7 +53,10 @@ const canonical = site + Astro.url.pathname.replace(/\/$/, '');
           <StoneLogo width={26} />
           <span class="wordmark">Habits Pioneer</span>
         </a>
-        <a class="home-link" href="/">← Home</a>
+        <div class="legal-header-right">
+          <a class="home-link" href="/">← Home</a>
+          <ThemeToggle lang="en" />
+        </div>
       </div>
     </header>
 
@@ -76,6 +93,11 @@ const canonical = site + Astro.url.pathname.replace(/\/$/, '');
         font-size: 17px;
         letter-spacing: -0.01em;
         white-space: nowrap;
+      }
+      .legal-header-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
       }
       .home-link {
         color: var(--muted);
@@ -127,7 +149,7 @@ const canonical = site + Astro.url.pathname.replace(/\/$/, '');
         margin-bottom: 8px;
       }
       .legal :global(a) {
-        color: var(--violet-deep);
+        color: var(--violet-ink);
         text-decoration: underline;
         text-underline-offset: 2px;
       }

@@ -43,6 +43,7 @@
   --night: #1b1723;
   --night-2: #0e0b14;
   --night-3: #2a2436;
+  --night-line: #1b1723; /* border of the sleep panel (visible in dark only) */
   --on-night: #f2eee8;
   --on-night-2: #bdb4ac;
   --on-night-3: #a79c93;
@@ -60,10 +61,78 @@
   --h2-gallery: clamp(26px, 1.6rem + 1.8vw, 36px);
   --h3-28: clamp(23px, 1.2rem + 1vw, 28px);
 
+  /* semantic helpers — the values that differ between light and dark */
+  color-scheme: light;
+  --violet-ink: #5b41c7; /* violet for small text on --bg / --surface */
+  --orange-ink: #b45510; /* AA-safe orange text */
+  --challenge-ink: #4a4258;
+  --phase-warm-ink: #8a6a38;
+  --phase-green-ink: #4e7359;
+  --phase-green-bar: #dce7de;
+  --chip-coral: #fbeae4;
+  --chip-amber: #fbf0dd;
+  --header-bg: rgba(247, 244, 239, 0.82);
+  --pill-track: #ede7de;
+  --pill-text: #6a6157; /* AA on the pill track */
+  --bezel: #171310; /* phone frame */
+  --glow: radial-gradient(circle, #e9e1ff 0%, rgba(247, 244, 239, 0) 68%);
+  --xp-bg: #171310;
+  --ink-hover: #2b2320;
+  --selection: #e9e2ff;
+
+  /* motion (theme reveal) */
+  --d-theme: 500ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
   /* layout */
   --maxw: 1180px;
   --gutter: 24px;
   --section-gap: clamp(72px, 10vw, 120px);
+}
+
+/* ---- dark theme: class on <html>, set by an inline pre-paint script ---- */
+:root.dark {
+  color-scheme: dark;
+
+  --bg: #171310;
+  --surface: #211b17;
+  --surface-warm: #2b2119;
+  --surface-violet: #261f3d;
+  --surface-green: #1d2620;
+  --screen-empty: #2c2520;
+
+  --ink: #f4efe9;
+  --ink-2: #dcd4cb;
+  --muted: #b8aea4;
+  --muted-2: #a69b91;
+  --kicker: #d6b878;
+
+  --border: #302924;
+  --border-2: #3a322c;
+  --border-btn: #453c35;
+  --border-warm: #4a3523;
+  --stone-track: #3a322c;
+
+  --violet-soft: #4b3f8a;
+  --violet-line: #3d3366;
+  --night-line: #3a3150;
+
+  --violet-ink: #bfb0ff;
+  --orange-ink: #f2a05a;
+  --challenge-ink: #cfc6e0;
+  --phase-warm-ink: #e0b878;
+  --phase-green-ink: #8fcaa0;
+  --phase-green-bar: #2e4033;
+  --chip-coral: #3a211b;
+  --chip-amber: #3a2c17;
+  --header-bg: rgba(23, 19, 16, 0.82);
+  --pill-track: #26201b;
+  --pill-text: #b8aea4;
+  --bezel: #0b0908;
+  --glow: radial-gradient(circle, rgba(124, 92, 252, 0.3) 0%, rgba(23, 19, 16, 0) 68%);
+  --xp-bg: #2a2436;
+  --ink-hover: #ffffff;
+  --selection: #3d3366;
 }
 
 /* ---- reset / base ---- */
@@ -114,7 +183,7 @@ h3 {
   margin: 0;
 }
 ::selection {
-  background: #e9e2ff;
+  background: var(--selection);
 }
 
 /* visible keyboard focus everywhere */
@@ -229,6 +298,14 @@ h3 {
     transform: scale(1.06);
     opacity: 0.8;
   }
+}
+
+/* Theme reveal (ThemeToggle): the new snapshot is clipped by script, so the
+   default crossfade is switched off — only while a theme transition runs. */
+html[data-theme-transition]::view-transition-old(root),
+html[data-theme-transition]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 /* ---- reduced motion: reveal everything, kill looping/scroll motion ---- */
