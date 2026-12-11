@@ -19,6 +19,11 @@ const map = [
   ['04-tareas', 'tasks'], // tasks agenda
   ['05-rachas', 'streaks'], // stats / streaks
   ['06-sueno', 'sleep'], // sleep module
+  ['09-habitos-semanales', 'habits-list'], // daily / weekly / monthly habits
+  ['10-reduccion', 'reduction'], // reduction habit in the list
+  ['11-plan-reduccion', 'reduction-history'], // reduction habit history
+  ['12-coach', 'coach'], // AI coach chat
+  ['13-desafio', 'challenge'], // habit with a 21-day challenge
 ];
 
 const WIDTH = 828;
