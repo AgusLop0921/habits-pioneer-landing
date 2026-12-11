@@ -19,10 +19,10 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
     <ellipse cx="0" cy="0" rx="26" ry="13" fill="#CDC3B4"/>
   </g>
   <text x="600" y="410" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="76" letter-spacing="-2" fill="#171310">Habits Pioneer</text>
-  <text x="600" y="472" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="400" font-size="34" fill="#5C534B">Mejores hábitos, cada día — con un coach de IA.</text>
+  <text x="600" y="472" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="400" font-size="34" fill="#5C534B">Hábitos, tareas y sueño en una sola app.</text>
   <g transform="translate(600,545)">
     <rect x="-215" y="-24" width="430" height="48" rx="24" fill="#171310"/>
-    <text x="0" y="8" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="500" font-size="24" fill="#F7F4EF">iOS · Android · Empezá gratis</text>
+    <text x="0" y="8" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="500" font-size="24" fill="#F7F4EF">iPhone · Gratis</text>
   </g>
 </svg>`;
 

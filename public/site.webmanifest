@@ -1,7 +1,7 @@
 {
   "name": "Habits Pioneer",
   "short_name": "Habits Pioneer",
-  "description": "Build good habits, quit the bad ones and rest better, with an AI coach.",
+  "description": "Habits, tasks and sleep in one calm app. Share a habit with someone else.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F7F4EF",
