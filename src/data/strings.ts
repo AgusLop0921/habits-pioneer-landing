@@ -16,11 +16,7 @@ export interface Strings {
   heroToast: string;
   storeApplePre: string; storeGooglePre: string;
   daysWord: string;
-  phasesTitle: string;
-  phase1: string; phase1v: string; phase1s: string;
-  phase2: string; phase2v: string; phase2s: string;
-  phase3: string; phase3v: string; phase3s: string;
-  challengeTitle: string; challengeBody: string; challengeQuote: string;
+  challengeTitle: string; challengeBody: string;
   stepsKicker: string; stepsTitle: string; stepsSub: string;
   step1: string; step2: string; step3: string; step4: string; step5: string; step6: string;
   coachKicker: string; coachTitle: string; coachBody: string;
@@ -28,6 +24,7 @@ export interface Strings {
   habitsKicker: string; habitsTitle: string; habitsSub: string;
   freq1: string; freq1b: string; freq2: string; freq2b: string; freq3: string; freq3b: string;
   reduceTag: string; reduceTitle: string; reduceBody: string; reduceStat: string; reduceStatSub: string;
+  habitsListAlt: string; reductionAlt: string; reductionHistoryAlt: string; coachAlt: string; challengeAlt: string;
   sharedKicker: string; sharedTitle: string; sharedBody: string;
   shared1: string; shared2: string; shared3: string; shared4: string;
   sharedHistoryAlt: string; sharedDetailAlt: string;
@@ -61,13 +58,8 @@ export const STR: Record<Locale, Strings> = {
     heroToast: 'Habit done · Day 1',
     storeApplePre: 'Download on the', storeGooglePre: 'Get it on',
     daysWord: 'days',
-    phasesTitle: 'A gradual plan, in 3 phases',
-    phase1: 'Phase 1', phase1v: '50 a week', phase1s: 'You log, and you learn your baseline',
-    phase2: 'Phase 2', phase2v: '25 a week', phase2s: 'Half of it, with the coach alongside',
-    phase3: 'Phase 3', phase3v: '0 a week', phase3s: 'Your goal, no rush',
     challengeTitle: 'The coach builds the challenge for you',
     challengeBody: 'Tell it what you want to cut back on and it sets concrete deadlines: 14, 21, 30, 45, 66 or 90 days. Finish one and it offers the next — a little lower — or helps you adopt it for good.',
-    challengeQuote: '“You made it through the 2 weeks. You did it 6 times in total.” — 21 more days, or already adopted?',
     stepsKicker: 'How it works', stepsTitle: 'Six steps to a habit that sticks',
     stepsSub: 'The app walks you through each one — and the coach fills in the blanks when you get stuck.',
     step1: 'Know what you want to change', step2: 'Set a goal you can reach', step3: "Decide how you'll measure it",
@@ -84,8 +76,13 @@ export const STR: Record<Locale, Strings> = {
     freq2: 'Weekly', freq2b: 'A goal per week. Gym 3×/week fills up 1/3 → 2/3 → 3/3 at your own pace.',
     freq3: 'Monthly', freq3b: 'For the ones that only need to happen once in a while, like reviewing your finances.',
     reduceTag: 'Reduction habits', reduceTitle: 'Drop the bad, not just add the good',
-    reduceBody: 'Log each cigarette, each drink. The card shows how many you have left this week before your limit — and a 3-phase plan lowers the target until you reach your goal.',
-    reduceStat: '12 of 50 · 38 left', reduceStatSub: 'This week · phase 1 of 3',
+    reduceBody: 'Log each cigarette, each drink. The card shows how many you have left this week before your limit — and a phased plan lowers the target until you reach your goal.',
+    reduceStat: '32 of 50 · 18 left', reduceStatSub: 'This week · phase 1',
+    habitsListAlt: 'Habits Pioneer list with a daily counter habit, weekly habits and monthly habits',
+    reductionAlt: 'Habits Pioneer reduction habit: phase 1, 32 of 50 this week, 18 left',
+    reductionHistoryAlt: 'Habits Pioneer reduction habit history with the weekly totals',
+    coachAlt: 'Habits Pioneer AI coach chat suggesting a 21-day habit to use social media less',
+    challengeAlt: 'Habits Pioneer habit with a 21-day challenge, day 14',
     sharedKicker: 'Shared habits', sharedTitle: 'One habit, two people, each with their own progress',
     sharedBody: 'Agree on a daily goal with someone else. Each of you logs your own part from Today, and the app shows the days you both hit it.',
     shared1: 'Each person logs their own progress, and can fix it while the agreement is active',
@@ -140,13 +137,8 @@ export const STR: Record<Locale, Strings> = {
     heroToast: 'Hábito completado · Día 1',
     storeApplePre: 'Descargalo en el', storeGooglePre: 'Disponible en',
     daysWord: 'días',
-    phasesTitle: 'Un plan gradual, en 3 fases',
-    phase1: 'Fase 1', phase1v: '50 por semana', phase1s: 'Registrás y conocés tu base real',
-    phase2: 'Fase 2', phase2v: '25 por semana', phase2s: 'La mitad, con el coach al lado',
-    phase3: 'Fase 3', phase3v: '0 por semana', phase3s: 'Tu meta, sin apuro',
     challengeTitle: 'El coach te arma el desafío',
     challengeBody: 'Le contás qué querés reducir y te pone plazos concretos: 14, 21, 30, 45, 66 o 90 días. Cuando cumplís uno, te propone el siguiente — un poco más abajo — o te ayuda a adoptarlo para siempre.',
-    challengeQuote: '«Cumpliste las 2 semanas. Lo hiciste 6 veces en total.» ¿Seguís 21 días más, o ya lo adoptaste?',
     stepsKicker: 'Cómo funciona', stepsTitle: 'Seis pasos para un hábito que dura',
     stepsSub: 'La app te acompaña en cada uno — y el coach completa lo que te falta cuando te trabás.',
     step1: 'Entendé qué querés cambiar', step2: 'Poné una meta alcanzable', step3: 'Definí cómo vas a medirlo',
@@ -163,8 +155,13 @@ export const STR: Record<Locale, Strings> = {
     freq2: 'Semanales', freq2b: 'Una meta por semana. Gym 3×/semana va sumando 1/3 → 2/3 → 3/3 a tu ritmo.',
     freq3: 'Mensuales', freq3b: 'Para lo que pasa cada tanto, como revisar las finanzas del mes.',
     reduceTag: 'Hábitos de reducción', reduceTitle: 'Dejá lo malo, no solo sumes lo bueno',
-    reduceBody: 'Registrás cada cigarrillo, cada trago. La tarjeta te muestra cuántos te quedan esta semana antes del límite — y un plan de 3 fases baja el objetivo hasta tu meta.',
-    reduceStat: '12 de 50 · quedan 38', reduceStatSub: 'Esta semana · fase 1 de 3',
+    reduceBody: 'Registrás cada cigarrillo, cada trago. La tarjeta te muestra cuántos te quedan esta semana antes del límite — y un plan por fases baja el objetivo hasta tu meta.',
+    reduceStat: '32 de 50 · quedan 18', reduceStatSub: 'Esta semana · fase 1',
+    habitsListAlt: 'Lista de Habits Pioneer con un hábito diario con contador, hábitos semanales y mensuales',
+    reductionAlt: 'Hábito de reducción en Habits Pioneer: fase 1, 32 de 50 esta semana, quedan 18',
+    reductionHistoryAlt: 'Historial de un hábito de reducción en Habits Pioneer, con los totales por semana',
+    coachAlt: 'Chat con el coach de IA de Habits Pioneer, que propone un hábito de 21 días para usar menos las redes',
+    challengeAlt: 'Hábito con desafío de 21 días en Habits Pioneer, día 14',
     sharedKicker: 'Hábitos compartidos', sharedTitle: 'Un hábito, dos personas, cada una con su avance',
     sharedBody: 'Acordá una meta diaria con otra persona. Cada una registra lo suyo desde Hoy y la app muestra los días en que las dos la cumplieron.',
     shared1: 'Cada persona registra su avance, y puede corregirlo mientras el acuerdo siga activo',
@@ -219,13 +216,8 @@ export const STR: Record<Locale, Strings> = {
     heroToast: 'Hábito concluído · Dia 1',
     storeApplePre: 'Baixe na', storeGooglePre: 'Disponível no',
     daysWord: 'dias',
-    phasesTitle: 'Um plano gradual, em 3 fases',
-    phase1: 'Fase 1', phase1v: '50 por semana', phase1s: 'Você registra e conhece sua base',
-    phase2: 'Fase 2', phase2v: '25 por semana', phase2s: 'Metade, com o coach do lado',
-    phase3: 'Fase 3', phase3v: '0 por semana', phase3s: 'Sua meta, sem pressa',
     challengeTitle: 'O coach monta o desafio para você',
     challengeBody: 'Conte o que quer reduzir e ele define prazos concretos: 14, 21, 30, 45, 66 ou 90 dias. Ao concluir um, ele propõe o próximo — um pouco menor — ou ajuda você a adotá-lo de vez.',
-    challengeQuote: '“Você cumpriu as 2 semanas. Fez isso 6 vezes no total.” — Mais 21 dias, ou já adotou?',
     stepsKicker: 'Como funciona', stepsTitle: 'Seis passos para criar hábitos',
     stepsSub: 'O app acompanha você em cada um — e o coach preenche o que faltar quando você travar.',
     step1: 'Entenda o que você quer', step2: 'Estabeleça metas alcançáveis', step3: 'Encontre como medir seu progresso',
@@ -242,8 +234,13 @@ export const STR: Record<Locale, Strings> = {
     freq2: 'Semanais', freq2b: 'Uma meta por semana. Academia 3×/semana vai de 1/3 → 2/3 → 3/3 no seu ritmo.',
     freq3: 'Mensais', freq3b: 'Para o que acontece de vez em quando, como revisar as finanças do mês.',
     reduceTag: 'Hábitos de redução', reduceTitle: 'Largue o ruim, não só some o bom',
-    reduceBody: 'Registre cada cigarro, cada drink. O card mostra quantos restam nesta semana antes do limite — e um plano de 3 fases baixa a meta até onde você quer chegar.',
-    reduceStat: '12 de 50 · faltam 38', reduceStatSub: 'Esta semana · fase 1 de 3',
+    reduceBody: 'Registre cada cigarro, cada drink. O card mostra quantos restam nesta semana antes do limite — e um plano por fases baixa a meta até onde você quer chegar.',
+    reduceStat: '32 de 50 · faltam 18', reduceStatSub: 'Esta semana · fase 1',
+    habitsListAlt: 'Lista do Habits Pioneer com um hábito diário com contador, hábitos semanais e mensais',
+    reductionAlt: 'Hábito de redução no Habits Pioneer: fase 1, 32 de 50 nesta semana, faltam 18',
+    reductionHistoryAlt: 'Histórico de um hábito de redução no Habits Pioneer, com os totais por semana',
+    coachAlt: 'Conversa com o coach de IA do Habits Pioneer, que propõe um hábito de 21 dias para usar menos as redes',
+    challengeAlt: 'Hábito com desafio de 21 dias no Habits Pioneer, dia 14',
     sharedKicker: 'Hábitos compartilhados', sharedTitle: 'Um hábito, duas pessoas, cada uma com o seu progresso',
     sharedBody: 'Combine uma meta diária com outra pessoa. Cada uma registra a sua parte em Hoje e o app mostra os dias em que as duas cumpriram.',
     shared1: 'Cada pessoa registra o próprio progresso e pode corrigi-lo enquanto o acordo estiver ativo',
