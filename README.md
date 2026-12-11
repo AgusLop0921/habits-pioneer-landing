@@ -20,15 +20,17 @@ npm run preview    # serve the built dist/
 - `src/data/strings.ts` — all copy for the 3 locales (rioplatense voseo in ES).
 - `src/styles/tokens.css` — design tokens from the handoff (+ WCAG-AA color adjustments).
 - `src/scripts/steps.ts` — the scroll-driven "six steps" path + reveal-on-scroll (respects `prefers-reduced-motion`).
-- `public/screenshots/*.webp` — real app screenshots (light mode).
+- `src/components/ThemeToggle.astro` — light/dark switch (class `dark` on `<html>`, stored in `localStorage.theme`, circular reveal via View Transitions; same behaviour as sergiolopez.dev). The pre-paint script lives in `layouts/Base.astro` and `LegalLayout.astro`.
+- `src/components/ThemedShot.astro` — renders the light and dark capture of a screen and shows the one matching the theme.
+- `public/screenshots/<name>-{light,dark}.webp` — app screenshots from the portfolio kit (1.0.3 demo). `coach.webp` and `habits.webp` are older light-only captures.
 - `public/og/og-cover.png`, `favicon.svg`, `apple-touch-icon.png`, `icon-*.png`, `site.webmanifest`, `robots.txt`.
-- `scripts/convert-shots.mjs`, `scripts/gen-icons.mjs` — regenerate screenshots / icons / OG image with sharp.
+- `scripts/convert-shots.mjs` (reads the kit in `sergiolopez.dev/portfolio-kit/habits-pioneer/screenshots`, override with `KIT_DIR`), `scripts/gen-icons.mjs` — regenerate screenshots / icons / OG image with sharp.
 
 ## Before deploy — TODO
 
 1. Set the real production domain in `astro.config.mjs` (`site`) and in `public/robots.txt`.
-2. Replace the placeholder store URLs in `src/data/config.ts` (the Google id is real; the Apple id is a placeholder).
-3. (Optional) swap the screenshots in `public/screenshots/` for final polished captures.
+2. Google Play: set `SHOW_GOOGLE_PLAY = true` in `src/data/config.ts` once the app has a public listing. The App Store id is the real one (`id6762151349`).
+3. `coach.webp` and `habits.webp` are old light-only captures; replace them with 1.0.3 captures (light and dark) when available.
 
 ## Deploy
 
